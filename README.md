@@ -71,8 +71,8 @@
 ## 📐 Interactive Runtime Visualizer
 
 An interactive architectural visualizer is bundled directly in the repository root:
-* **Standalone Interactive Diagram**: Open [`runtime_architecture.html`](file:///d:/antigravity/Naukri.com/runtime_architecture.html) in any browser (Chrome, Edge, Firefox). Features live animated stepping through all 6 tiers, interactive node inspection cards, and 5 pre-configured scenario runs.
-* **Mermaid Architecture Specification**: Detailed sequence diagrams and component interaction lifecycles are documented in [`RUNTIME_ARCHITECTURE.md`](file:///d:/antigravity/Naukri.com/RUNTIME_ARCHITECTURE.md).
+* **Standalone Interactive Diagram**: Open [`runtime_architecture.html`](runtime_architecture.html) in any browser (Chrome, Edge, Firefox). Features live animated stepping through all 6 tiers, interactive node inspection cards, and 5 pre-configured scenario runs.
+* **Mermaid Architecture Specification**: Detailed sequence diagrams and component interaction lifecycles are documented in [`RUNTIME_ARCHITECTURE.md`](RUNTIME_ARCHITECTURE.md).
 
 ---
 
@@ -96,9 +96,9 @@ python -m pytest -q
 ## 🏛️ Part 1: Knowledge Base & RAG Core
 
 ### Task 1: Deterministic Synthetic Dataset Generator
-* **Implementation**: [`dataset.py`](file:///d:/antigravity/Naukri.com/dataset.py) and [`scripts/generate_dataset.py`](file:///d:/antigravity/Naukri.com/scripts/generate_dataset.py)
-* **Dataset File**: [`data/job_applications.json`](file:///d:/antigravity/Naukri.com/data/job_applications.json)
-* **Unit Tests**: [`tests/test_dataset.py`](file:///d:/antigravity/Naukri.com/tests/test_dataset.py) (11 tests passed)
+* **Implementation**: [`dataset.py`](dataset.py) and [`scripts/generate_dataset.py`](scripts/generate_dataset.py)
+* **Dataset File**: [`data/job_applications.json`](data/job_applications.json)
+* **Unit Tests**: [`tests/test_dataset.py`](tests/test_dataset.py) (11 tests passed)
 
 All generation parameters and random seeds are formally specified for 100% grader reproducibility:
 
@@ -115,8 +115,8 @@ All generation parameters and random seeds are formally specified for 100% grade
 ---
 
 ### Task 2: 12 Domain Policy Documents
-* **Implementation**: [`knowledge_base/policies.json`](file:///d:/antigravity/Naukri.com/knowledge_base/policies.json) and [`knowledge_base/policies.py`](file:///d:/antigravity/Naukri.com/knowledge_base/policies.py)
-* **Unit Tests**: [`tests/test_rag.py`](file:///d:/antigravity/Naukri.com/tests/test_rag.py) (8 tests passed)
+* **Implementation**: [`knowledge_base/policies.json`](knowledge_base/policies.json) and [`knowledge_base/policies.py`](knowledge_base/policies.py)
+* **Unit Tests**: [`tests/test_rag.py`](tests/test_rag.py) (8 tests passed)
 
 All 12 mandated domain policy topics are authored with 3–4 comprehensive, domain-accurate sentences each:
 1. **POL-001: Job-Application Eligibility Criteria** (Portal submission standards, cooling limits).
@@ -135,7 +135,7 @@ All 12 mandated domain policy topics are authored with 3–4 comprehensive, doma
 ---
 
 ### Task 3: Dual Chunking Strategies & ChromaDB Indexing
-* **Implementation**: [`rag/chunking.py`](file:///d:/antigravity/Naukri.com/rag/chunking.py) and [`rag/indexer.py`](file:///d:/antigravity/Naukri.com/rag/indexer.py)
+* **Implementation**: [`rag/chunking.py`](rag/chunking.py) and [`rag/indexer.py`](rag/indexer.py)
 * **Vector Collections**: `naukri_policies_fixed` (37 chunks) & `naukri_policies_sentence` (36 chunks)
 * **Embedding Model**: `sentence-transformers/all-MiniLM-L6-v2` (Local, 384-dimensional cosine space)
 * **Trap Avoidance**: Implements `collection.upsert()` guaranteeing idempotent re-indexing without duplicate key runtime errors.
@@ -143,8 +143,8 @@ All 12 mandated domain policy topics are authored with 3–4 comprehensive, doma
 ---
 
 ### Task 4: Empirical Similarity Calibration & Grounded Retrieval
-* **Implementation**: [`scripts/calibrate_threshold.py`](file:///d:/antigravity/Naukri.com/scripts/calibrate_threshold.py) and [`rag/retriever.py`](file:///d:/antigravity/Naukri.com/rag/retriever.py)
-* **Transcript**: [`transcripts/task4_grounded_gen.txt`](file:///d:/antigravity/Naukri.com/transcripts/task4_grounded_gen.txt)
+* **Implementation**: [`scripts/calibrate_threshold.py`](scripts/calibrate_threshold.py) and [`rag/retriever.py`](rag/retriever.py)
+* **Transcript**: [`transcripts/task4_grounded_gen.txt`](transcripts/task4_grounded_gen.txt)
 
 Rather than arbitrary guesses, the similarity threshold was empirically calibrated by measuring top-1 cosine similarities over in-scope versus out-of-scope distributions:
 
@@ -162,9 +162,9 @@ Rather than arbitrary guesses, the similarity threshold was empirically calibrat
 ---
 
 ### Task 5: Comparative Evaluation of Chunking Strategies
-* **Implementation**: [`rag/evaluation.py`](file:///d:/antigravity/Naukri.com/rag/evaluation.py)
-* **Transcript**: [`transcripts/task5_eval_comparison.txt`](file:///d:/antigravity/Naukri.com/transcripts/task5_eval_comparison.txt)
-* **Unit Tests**: [`tests/test_evaluation.py`](file:///d:/antigravity/Naukri.com/tests/test_evaluation.py) (5 tests passed)
+* **Implementation**: [`rag/evaluation.py`](rag/evaluation.py)
+* **Transcript**: [`transcripts/task5_eval_comparison.txt`](transcripts/task5_eval_comparison.txt)
+* **Unit Tests**: [`tests/test_evaluation.py`](tests/test_evaluation.py) (5 tests passed)
 
 Evaluates the exact same 5 in-scope queries + 1 out-of-scope query evaluated in Task 4 across both chunking strategies with per-query precision/recall arithmetic:
 * **Fixed-Size Chunking (200 chars / 50 overlap)**: Precision@3 = **0.8889** | Recall@3 = **1.0000** | Latency = **5.8 ms**
@@ -176,8 +176,8 @@ Evaluates the exact same 5 in-scope queries + 1 out-of-scope query evaluated in 
 ## 🤖 Part 2: Multi-Agent System & Guardrails
 
 ### Task 6: Application Status Tool & Continuous Escalation Formula
-* **Implementation**: [`agents/tools.py`](file:///d:/antigravity/Naukri.com/agents/tools.py)
-* **Unit Tests**: [`tests/test_agents.py`](file:///d:/antigravity/Naukri.com/tests/test_agents.py) (10 tests passed)
+* **Implementation**: [`agents/tools.py`](agents/tools.py)
+* **Unit Tests**: [`tests/test_agents.py`](tests/test_agents.py) (10 tests passed)
 
 Implements a continuous mathematical formula for candidate application escalation:
 
@@ -190,9 +190,9 @@ $$\text{escalation\_score} = 0.5 \times \text{int}(\text{flagged\_priority\_revi
 ---
 
 ### Task 7: CrewAI Multi-Agent Team & Deterministic MockLLM
-* **Implementation**: [`agents/crew.py`](file:///d:/antigravity/Naukri.com/agents/crew.py) and [`agents/mock_llm.py`](file:///d:/antigravity/Naukri.com/agents/mock_llm.py)
-* **Transcript**: [`transcripts/task7_crew_demo.txt`](file:///d:/antigravity/Naukri.com/transcripts/task7_crew_demo.txt)
-* **Unit Tests**: [`tests/test_crew.py`](file:///d:/antigravity/Naukri.com/tests/test_crew.py) (9 tests passed)
+* **Implementation**: [`agents/crew.py`](agents/crew.py) and [`agents/mock_llm.py`](agents/mock_llm.py)
+* **Transcript**: [`transcripts/task7_crew_demo.txt`](transcripts/task7_crew_demo.txt)
+* **Unit Tests**: [`tests/test_crew.py`](tests/test_crew.py) (9 tests passed)
 
 Three-agent crew operating sequentially under the Principle of Least Autonomy:
 1. **Naukri Policy Retrieval Specialist**: Authorized to use `retrieve_policy_context` ONLY.
@@ -208,9 +208,9 @@ Three-agent crew operating sequentially under the Principle of Least Autonomy:
 ---
 
 ### Task 8: LangChain Multi-Turn Session Memory
-* **Implementation**: [`agents/memory.py`](file:///d:/antigravity/Naukri.com/agents/memory.py)
-* **Transcripts**: [`transcripts/task8_memory_multi_turn.txt`](file:///d:/antigravity/Naukri.com/transcripts/task8_memory_multi_turn.txt) & [`transcripts/task8_memory_fresh.txt`](file:///d:/antigravity/Naukri.com/transcripts/task8_memory_fresh.txt)
-* **Unit Tests**: [`tests/test_memory_schemas.py`](file:///d:/antigravity/Naukri.com/tests/test_memory_schemas.py) (10 tests passed)
+* **Implementation**: [`agents/memory.py`](agents/memory.py)
+* **Transcripts**: [`transcripts/task8_memory_multi_turn.txt`](transcripts/task8_memory_multi_turn.txt) & [`transcripts/task8_memory_fresh.txt`](transcripts/task8_memory_fresh.txt)
+* **Unit Tests**: [`tests/test_memory_schemas.py`](tests/test_memory_schemas.py) (10 tests passed)
 
 * Uses `InMemoryChatMessageHistory` wrapped with `RunnableWithMessageHistory` and `RunnableLambda`.
 * Maintains session-isolated conversation state keyed by `session_id`.
@@ -220,7 +220,7 @@ Three-agent crew operating sequentially under the Principle of Least Autonomy:
 ---
 
 ### Task 9: Pydantic Structured Output Validation
-* **Implementation**: [`agents/schemas.py`](file:///d:/antigravity/Naukri.com/agents/schemas.py)
+* **Implementation**: [`agents/schemas.py`](agents/schemas.py)
 * **Output Model**: `NaukriSupportResponse`
 
 All agent and API responses conform to strict Pydantic schemas:
@@ -230,9 +230,9 @@ All agent and API responses conform to strict Pydantic schemas:
 ---
 
 ### Task 10: Input & Output Guardrails Triad
-* **Implementation**: [`agents/guardrails.py`](file:///d:/antigravity/Naukri.com/agents/guardrails.py)
-* **Transcript**: [`transcripts/task10_guardrails.txt`](file:///d:/antigravity/Naukri.com/transcripts/task10_guardrails.txt)
-* **Unit Tests**: [`tests/test_guardrails.py`](file:///d:/antigravity/Naukri.com/tests/test_guardrails.py) (10 tests passed)
+* **Implementation**: [`agents/guardrails.py`](agents/guardrails.py)
+* **Transcript**: [`transcripts/task10_guardrails.txt`](transcripts/task10_guardrails.txt)
+* **Unit Tests**: [`tests/test_guardrails.py`](tests/test_guardrails.py) (10 tests passed)
 
 Defense-in-depth safety engine comprising three independent layers:
 1. **Input PII Masking**: Regex pattern `(?:\+91[\s\-\.]?|\b91[\s\-\.]?|\b0[\s\-\.]?|\b)[6-9](?:[\s\-\.]?\d){9}\b` redacts Indian mobile numbers (+91, 10-digit formats) and emails *before* prompts reach agents or LLMs.
@@ -244,8 +244,8 @@ Defense-in-depth safety engine comprising three independent layers:
 ## 🚀 Part 3: Deployment & Evaluation
 
 ### Task 11: FastAPI Backend Service Layer
-* **Implementation**: [`api/main.py`](file:///d:/antigravity/Naukri.com/api/main.py)
-* **Unit Tests**: [`tests/test_api.py`](file:///d:/antigravity/Naukri.com/tests/test_api.py) (10 tests passed)
+* **Implementation**: [`api/main.py`](api/main.py)
+* **Unit Tests**: [`tests/test_api.py`](tests/test_api.py) (10 tests passed)
 
 * **HTTP Endpoints**:
   * `GET /health`: Service health status, collection counts, active memory sessions.
@@ -258,9 +258,9 @@ Defense-in-depth safety engine comprising three independent layers:
 ---
 
 ### Task 12: Structured JSON-Lines Logging Middleware
-* **Implementation**: [`api/logging_middleware.py`](file:///d:/antigravity/Naukri.com/api/logging_middleware.py)
+* **Implementation**: [`api/logging_middleware.py`](api/logging_middleware.py)
 * **Log Destination**: `logs/api_access.jsonl`
-* **Unit Tests**: [`tests/test_logging_and_evaluation.py`](file:///d:/antigravity/Naukri.com/tests/test_logging_and_evaluation.py) (8 tests passed)
+* **Unit Tests**: [`tests/test_logging_and_evaluation.py`](tests/test_logging_and_evaluation.py) (8 tests passed)
 
 * Intercepts all incoming requests and logs structured JSON-Lines with `trace_id`, `timestamp`, `duration_ms`, `query`, `status_code`, and `client_ip`.
 * **Zero PII Leakage Guarantee**: Queries pass through PII masking before touching disk, guaranteeing that no unmasked candidate phone numbers or email addresses are ever persisted.
@@ -269,9 +269,9 @@ Defense-in-depth safety engine comprising three independent layers:
 ---
 
 ### Task 13: 15-Query Evaluation Suite & 4-Dimension Rubric
-* **Implementation**: [`evaluation/eval_suite.py`](file:///d:/antigravity/Naukri.com/evaluation/eval_suite.py)
-* **Transcripts**: [`transcripts/task13_eval_15_queries.txt`](file:///d:/antigravity/Naukri.com/transcripts/task13_eval_15_queries.txt) & [`transcripts/task13_eval_metrics.json`](file:///d:/antigravity/Naukri.com/transcripts/task13_eval_metrics.json)
-* **Unit Tests**: [`tests/test_evaluation_execution.py`](file:///d:/antigravity/Naukri.com/tests/test_evaluation_execution.py) (8 tests passed)
+* **Implementation**: [`evaluation/eval_suite.py`](evaluation/eval_suite.py)
+* **Transcripts**: [`transcripts/task13_eval_15_queries.txt`](transcripts/task13_eval_15_queries.txt) & [`transcripts/task13_eval_metrics.json`](transcripts/task13_eval_metrics.json)
+* **Unit Tests**: [`tests/test_evaluation_execution.py`](tests/test_evaluation_execution.py) (8 tests passed)
 
 Automated quality evaluation across 15 structured test cases (12 in-scope policies + 3 adversarial out-of-scope cases) evaluated on 4 dimensions:
 
@@ -286,9 +286,9 @@ Automated quality evaluation across 15 structured test cases (12 in-scope polici
 ## 🛡️ Part 4: Review Stage & Production Hardening
 
 ### Task 14: AutoGen Multi-Agent Policy Review Stage
-* **Implementation**: [`review/autogen_review.py`](file:///d:/antigravity/Naukri.com/review/autogen_review.py)
-* **Transcripts**: [`transcripts/task14_review_approve.txt`](file:///d:/antigravity/Naukri.com/transcripts/task14_review_approve.txt) & [`transcripts/task14_review_revise.txt`](file:///d:/antigravity/Naukri.com/transcripts/task14_review_revise.txt)
-* **Unit Tests**: [`tests/test_autogen_review.py`](file:///d:/antigravity/Naukri.com/tests/test_autogen_review.py) (8 tests passed)
+* **Implementation**: [`review/autogen_review.py`](review/autogen_review.py)
+* **Transcripts**: [`transcripts/task14_review_approve.txt`](transcripts/task14_review_approve.txt) & [`transcripts/task14_review_revise.txt`](transcripts/task14_review_revise.txt)
+* **Unit Tests**: [`tests/test_autogen_review.py`](tests/test_autogen_review.py) (8 tests passed)
 
 Two-agent editorial compliance stage operating after the initial draft composer:
 1. **Policy_Compliance_Reviewer**: Audits candidate drafts against official domain policies (`POL-001`..`POL-012`).
@@ -306,10 +306,10 @@ Two-agent editorial compliance stage operating after the initial draft composer:
 ---
 
 ### Task 15: Governance, Least-Autonomy & Cost Budget Control
-* **Implementation**: [`governance/autonomy.py`](file:///d:/antigravity/Naukri.com/governance/autonomy.py) and [`governance/cost_budget.py`](file:///d:/antigravity/Naukri.com/governance/cost_budget.py)
-* **Regulatory Assessment**: [`governance/risk_classification.md`](file:///d:/antigravity/Naukri.com/governance/risk_classification.md)
-* **Transcript**: [`transcripts/task15_budget_reject.txt`](file:///d:/antigravity/Naukri.com/transcripts/task15_budget_reject.txt)
-* **Unit Tests**: [`tests/test_governance.py`](file:///d:/antigravity/Naukri.com/tests/test_governance.py) (8 tests passed)
+* **Implementation**: [`governance/autonomy.py`](governance/autonomy.py) and [`governance/cost_budget.py`](governance/cost_budget.py)
+* **Regulatory Assessment**: [`governance/risk_classification.md`](governance/risk_classification.md)
+* **Transcript**: [`transcripts/task15_budget_reject.txt`](transcripts/task15_budget_reject.txt)
+* **Unit Tests**: [`tests/test_governance.py`](tests/test_governance.py) (8 tests passed)
 
 * **Least-Autonomy Matrix**:
   * Retrieval Agent: Read-only access to vector store; zero access to candidate application records.
@@ -321,9 +321,9 @@ Two-agent editorial compliance stage operating after the initial draft composer:
 ---
 
 ### Task 16: Response Caching & Latency Optimization
-* **Implementation**: [`api/cache.py`](file:///d:/antigravity/Naukri.com/api/cache.py)
-* **Transcript**: [`transcripts/task16_cache_hit.txt`](file:///d:/antigravity/Naukri.com/transcripts/task16_cache_hit.txt)
-* **Unit Tests**: [`tests/test_cache.py`](file:///d:/antigravity/Naukri.com/tests/test_cache.py) (8 tests passed)
+* **Implementation**: [`api/cache.py`](api/cache.py)
+* **Transcript**: [`transcripts/task16_cache_hit.txt`](transcripts/task16_cache_hit.txt)
+* **Unit Tests**: [`tests/test_cache.py`](tests/test_cache.py) (8 tests passed)
 
 * **Canonical Query Normalization**: Strips punctuation, collapses whitespace, and lowercases text, ensuring that typographical variations resolve to the same cache key.
 * **Thread-Safe LRU & TTL Cache**: Backed by `threading.Lock()`, with 1,000-entry capacity and 3,600s TTL.
@@ -424,23 +424,23 @@ naukri-support-agent/
 
 | Task ID | Component Description | Implementation | Automated Test Suite | Proof Evidence | Status |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **Task 1** | Seeded Synthetic Dataset Generator | [`scripts/generate_dataset.py`](file:///d:/antigravity/Naukri.com/scripts/generate_dataset.py) | [`tests/test_dataset.py`](file:///d:/antigravity/Naukri.com/tests/test_dataset.py) (11 tests) | `data/job_applications.json` | ✅ Complete |
-| **Task 2** | 12 Domain Policy Documents | [`knowledge_base/policies.py`](file:///d:/antigravity/Naukri.com/knowledge_base/policies.py) | [`tests/test_rag.py`](file:///d:/antigravity/Naukri.com/tests/test_rag.py) (8 tests) | `knowledge_base/policies.json` | ✅ Complete |
-| **Task 3** | Dual Chunking & ChromaDB Collections | [`rag/chunking.py`](file:///d:/antigravity/Naukri.com/rag/chunking.py), [`rag/indexer.py`](file:///d:/antigravity/Naukri.com/rag/indexer.py) | [`tests/test_rag.py`](file:///d:/antigravity/Naukri.com/tests/test_rag.py) | `data/chroma_db/` | ✅ Complete |
-| **Task 4** | Empirically Calibrated Grounded Retrieval | [`rag/retriever.py`](file:///d:/antigravity/Naukri.com/rag/retriever.py), [`scripts/calibrate_threshold.py`](file:///d:/antigravity/Naukri.com/scripts/calibrate_threshold.py) | [`tests/test_evaluation.py`](file:///d:/antigravity/Naukri.com/tests/test_evaluation.py) (5 tests) | [`transcripts/task4_grounded_gen.txt`](file:///d:/antigravity/Naukri.com/transcripts/task4_grounded_gen.txt) | ✅ Complete |
-| **Task 5** | Chunking Strategy Evaluation | [`rag/evaluation.py`](file:///d:/antigravity/Naukri.com/rag/evaluation.py) | [`tests/test_evaluation.py`](file:///d:/antigravity/Naukri.com/tests/test_evaluation.py) | [`transcripts/task5_eval_comparison.txt`](file:///d:/antigravity/Naukri.com/transcripts/task5_eval_comparison.txt) | ✅ Complete |
-| **Task 6** | Application Status & Continuous Escalation | [`agents/tools.py`](file:///d:/antigravity/Naukri.com/agents/tools.py) | [`tests/test_agents.py`](file:///d:/antigravity/Naukri.com/tests/test_agents.py) (10 tests) | 80th-percentile: `0.5667` | ✅ Complete |
-| **Task 7** | CrewAI Multi-Agent Team & MockLLM | [`agents/crew.py`](file:///d:/antigravity/Naukri.com/agents/crew.py), [`agents/mock_llm.py`](file:///d:/antigravity/Naukri.com/agents/mock_llm.py) | [`tests/test_crew.py`](file:///d:/antigravity/Naukri.com/tests/test_crew.py) (9 tests) | [`transcripts/task7_crew_demo.txt`](file:///d:/antigravity/Naukri.com/transcripts/task7_crew_demo.txt) | ✅ Complete |
-| **Task 8** | LangChain Session Memory Layer | [`agents/memory.py`](file:///d:/antigravity/Naukri.com/agents/memory.py) | [`tests/test_memory_schemas.py`](file:///d:/antigravity/Naukri.com/tests/test_memory_schemas.py) (10 tests) | [`transcripts/task8_memory_multi_turn.txt`](file:///d:/antigravity/Naukri.com/transcripts/task8_memory_multi_turn.txt), [`transcripts/task8_memory_fresh.txt`](file:///d:/antigravity/Naukri.com/transcripts/task8_memory_fresh.txt) | ✅ Complete |
-| **Task 9** | Pydantic Structured Output Validation | [`agents/schemas.py`](file:///d:/antigravity/Naukri.com/agents/schemas.py) | [`tests/test_memory_schemas.py`](file:///d:/antigravity/Naukri.com/tests/test_memory_schemas.py) | `NaukriSupportResponse` model | ✅ Complete |
-| **Task 10** | Input/Output Guardrails Triad | [`agents/guardrails.py`](file:///d:/antigravity/Naukri.com/agents/guardrails.py) | [`tests/test_guardrails.py`](file:///d:/antigravity/Naukri.com/tests/test_guardrails.py) (10 tests) | [`transcripts/task10_guardrails.txt`](file:///d:/antigravity/Naukri.com/transcripts/task10_guardrails.txt) | ✅ Complete |
-| **Task 11** | FastAPI REST & WebSocket Backend | [`api/main.py`](file:///d:/antigravity/Naukri.com/api/main.py) | [`tests/test_api.py`](file:///d:/antigravity/Naukri.com/tests/test_api.py) (10 tests) | `/ask`, `/health`, `/ws/chat` | ✅ Complete |
-| **Task 12** | Structured JSON-Lines Logging & PII Masking | [`api/logging_middleware.py`](file:///d:/antigravity/Naukri.com/api/logging_middleware.py) | [`tests/test_logging_and_evaluation.py`](file:///d:/antigravity/Naukri.com/tests/test_logging_and_evaluation.py) (8 tests) | `logs/api_access.jsonl` | ✅ Complete |
-| **Task 13** | 15-Query Evaluation Suite (4 Dimensions) | [`evaluation/eval_suite.py`](file:///d:/antigravity/Naukri.com/evaluation/eval_suite.py) | [`tests/test_evaluation_execution.py`](file:///d:/antigravity/Naukri.com/tests/test_evaluation_execution.py) (8 tests) | [`transcripts/task13_eval_15_queries.txt`](file:///d:/antigravity/Naukri.com/transcripts/task13_eval_15_queries.txt), [`transcripts/task13_eval_metrics.json`](file:///d:/antigravity/Naukri.com/transcripts/task13_eval_metrics.json) | ✅ Complete |
-| **Task 14** | AutoGen Multi-Agent Policy Review Stage | [`review/autogen_review.py`](file:///d:/antigravity/Naukri.com/review/autogen_review.py) | [`tests/test_autogen_review.py`](file:///d:/antigravity/Naukri.com/tests/test_autogen_review.py) (8 tests) | [`transcripts/task14_review_approve.txt`](file:///d:/antigravity/Naukri.com/transcripts/task14_review_approve.txt), [`transcripts/task14_review_revise.txt`](file:///d:/antigravity/Naukri.com/transcripts/task14_review_revise.txt) | ✅ Complete |
-| **Task 15** | Governance, Least-Autonomy & Cost Budget | [`governance/autonomy.py`](file:///d:/antigravity/Naukri.com/governance/autonomy.py), [`governance/cost_budget.py`](file:///d:/antigravity/Naukri.com/governance/cost_budget.py), [`governance/risk_classification.md`](file:///d:/antigravity/Naukri.com/governance/risk_classification.md) | [`tests/test_governance.py`](file:///d:/antigravity/Naukri.com/tests/test_governance.py) (8 tests) | [`transcripts/task15_budget_reject.txt`](file:///d:/antigravity/Naukri.com/transcripts/task15_budget_reject.txt) | ✅ Complete |
-| **Task 16** | Normalized LRU Response Caching | [`api/cache.py`](file:///d:/antigravity/Naukri.com/api/cache.py) | [`tests/test_cache.py`](file:///d:/antigravity/Naukri.com/tests/test_cache.py) (8 tests) | [`transcripts/task16_cache_hit.txt`](file:///d:/antigravity/Naukri.com/transcripts/task16_cache_hit.txt) | ✅ Complete |
-| **Audit** | Master Capstone Integrity Audit | [`scripts/run_capstone_audit.py`](file:///d:/antigravity/Naukri.com/scripts/run_capstone_audit.py) | [`tests/test_capstone_audit.py`](file:///d:/antigravity/Naukri.com/tests/test_capstone_audit.py) (4 tests) | **16 of 16 Checks Passed (100%)** | ✅ Complete |
+| **Task 1** | Seeded Synthetic Dataset Generator | [`scripts/generate_dataset.py`](scripts/generate_dataset.py) | [`tests/test_dataset.py`](tests/test_dataset.py) (11 tests) | `data/job_applications.json` | ✅ Complete |
+| **Task 2** | 12 Domain Policy Documents | [`knowledge_base/policies.py`](knowledge_base/policies.py) | [`tests/test_rag.py`](tests/test_rag.py) (8 tests) | `knowledge_base/policies.json` | ✅ Complete |
+| **Task 3** | Dual Chunking & ChromaDB Collections | [`rag/chunking.py`](rag/chunking.py), [`rag/indexer.py`](rag/indexer.py) | [`tests/test_rag.py`](tests/test_rag.py) | `data/chroma_db/` | ✅ Complete |
+| **Task 4** | Empirically Calibrated Grounded Retrieval | [`rag/retriever.py`](rag/retriever.py), [`scripts/calibrate_threshold.py`](scripts/calibrate_threshold.py) | [`tests/test_evaluation.py`](tests/test_evaluation.py) (5 tests) | [`transcripts/task4_grounded_gen.txt`](transcripts/task4_grounded_gen.txt) | ✅ Complete |
+| **Task 5** | Chunking Strategy Evaluation | [`rag/evaluation.py`](rag/evaluation.py) | [`tests/test_evaluation.py`](tests/test_evaluation.py) | [`transcripts/task5_eval_comparison.txt`](transcripts/task5_eval_comparison.txt) | ✅ Complete |
+| **Task 6** | Application Status & Continuous Escalation | [`agents/tools.py`](agents/tools.py) | [`tests/test_agents.py`](tests/test_agents.py) (10 tests) | 80th-percentile: `0.5667` | ✅ Complete |
+| **Task 7** | CrewAI Multi-Agent Team & MockLLM | [`agents/crew.py`](agents/crew.py), [`agents/mock_llm.py`](agents/mock_llm.py) | [`tests/test_crew.py`](tests/test_crew.py) (9 tests) | [`transcripts/task7_crew_demo.txt`](transcripts/task7_crew_demo.txt) | ✅ Complete |
+| **Task 8** | LangChain Session Memory Layer | [`agents/memory.py`](agents/memory.py) | [`tests/test_memory_schemas.py`](tests/test_memory_schemas.py) (10 tests) | [`transcripts/task8_memory_multi_turn.txt`](transcripts/task8_memory_multi_turn.txt), [`transcripts/task8_memory_fresh.txt`](transcripts/task8_memory_fresh.txt) | ✅ Complete |
+| **Task 9** | Pydantic Structured Output Validation | [`agents/schemas.py`](agents/schemas.py) | [`tests/test_memory_schemas.py`](tests/test_memory_schemas.py) | `NaukriSupportResponse` model | ✅ Complete |
+| **Task 10** | Input/Output Guardrails Triad | [`agents/guardrails.py`](agents/guardrails.py) | [`tests/test_guardrails.py`](tests/test_guardrails.py) (10 tests) | [`transcripts/task10_guardrails.txt`](transcripts/task10_guardrails.txt) | ✅ Complete |
+| **Task 11** | FastAPI REST & WebSocket Backend | [`api/main.py`](api/main.py) | [`tests/test_api.py`](tests/test_api.py) (10 tests) | `/ask`, `/health`, `/ws/chat` | ✅ Complete |
+| **Task 12** | Structured JSON-Lines Logging & PII Masking | [`api/logging_middleware.py`](api/logging_middleware.py) | [`tests/test_logging_and_evaluation.py`](tests/test_logging_and_evaluation.py) (8 tests) | `logs/api_access.jsonl` | ✅ Complete |
+| **Task 13** | 15-Query Evaluation Suite (4 Dimensions) | [`evaluation/eval_suite.py`](evaluation/eval_suite.py) | [`tests/test_evaluation_execution.py`](tests/test_evaluation_execution.py) (8 tests) | [`transcripts/task13_eval_15_queries.txt`](transcripts/task13_eval_15_queries.txt), [`transcripts/task13_eval_metrics.json`](transcripts/task13_eval_metrics.json) | ✅ Complete |
+| **Task 14** | AutoGen Multi-Agent Policy Review Stage | [`review/autogen_review.py`](review/autogen_review.py) | [`tests/test_autogen_review.py`](tests/test_autogen_review.py) (8 tests) | [`transcripts/task14_review_approve.txt`](transcripts/task14_review_approve.txt), [`transcripts/task14_review_revise.txt`](transcripts/task14_review_revise.txt) | ✅ Complete |
+| **Task 15** | Governance, Least-Autonomy & Cost Budget | [`governance/autonomy.py`](governance/autonomy.py), [`governance/cost_budget.py`](governance/cost_budget.py), [`governance/risk_classification.md`](governance/risk_classification.md) | [`tests/test_governance.py`](tests/test_governance.py) (8 tests) | [`transcripts/task15_budget_reject.txt`](transcripts/task15_budget_reject.txt) | ✅ Complete |
+| **Task 16** | Normalized LRU Response Caching | [`api/cache.py`](api/cache.py) | [`tests/test_cache.py`](tests/test_cache.py) (8 tests) | [`transcripts/task16_cache_hit.txt`](transcripts/task16_cache_hit.txt) | ✅ Complete |
+| **Audit** | Master Capstone Integrity Audit | [`scripts/run_capstone_audit.py`](scripts/run_capstone_audit.py) | [`tests/test_capstone_audit.py`](tests/test_capstone_audit.py) (4 tests) | **16 of 16 Checks Passed (100%)** | ✅ Complete |
 
 ---
 

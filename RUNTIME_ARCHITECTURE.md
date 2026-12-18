@@ -229,15 +229,15 @@ sequenceDiagram
 
 | Component | Implementation File | Architectural Pattern | Safety / Enterprise Guarantee |
 |---|---|---|---|
-| **API Gateway** | [`api/main.py`](file:///d:/antigravity/Naukri.com/api/main.py) | Facade & Asynchronous Controller | Graceful WebSocket disconnects, schema-level validation |
-| **Observability** | [`api/logging_middleware.py`](file:///d:/antigravity/Naukri.com/api/logging_middleware.py) | Interceptor / Structured JSON-L | Correlation ID (`trace_id`), duration metrics, zero PII leakage |
-| **Response Cache** | [`api/cache.py`](file:///d:/antigravity/Naukri.com/api/cache.py) | Normalized Read-Through Cache | 0 LLM token cost on repeat queries, cache hit counter |
-| **Boundary Guard** | [`agents/guardrails.py`](file:///d:/antigravity/Naukri.com/agents/guardrails.py) | Defense-in-Depth Filter | Redacts Indian phones `+91`, intercepts prompt jailbreaks |
-| **Local LLM Engine** | [`agents/mock_llm.py`](file:///d:/antigravity/Naukri.com/agents/mock_llm.py) | ReAct-Compliant BaseLLM Driver | 100% deterministic, zero network calls, trap-proof parsing |
-| **Agent Orchestrator** | [`agents/crew.py`](file:///d:/antigravity/Naukri.com/agents/crew.py) | Multi-Agent Crew (Sequential ReAct) | Least Autonomy: Tools isolated to single designated agents |
-| **RAG Store** | [`rag/indexer.py`](file:///d:/antigravity/Naukri.com/rag/indexer.py) | Dual Vector Collections | SentenceTransformers embeddings, calibrated 0.4000 threshold |
-| **Governance Review** | [`review/autogen_review.py`](file:///d:/antigravity/Naukri.com/review/autogen_review.py) | AutoGen RoundRobinGroupChat | 2-agent compliance audit emitting validated Pydantic `VerdictModel` |
-| **Budget Control** | [`governance/cost_budget.py`](file:///d:/antigravity/Naukri.com/governance/cost_budget.py) | Hard Token & Budget Enforcer | Rejects out-of-budget payloads, prevents runaway recursion |
+| **API Gateway** | [`api/main.py`](api/main.py) | Facade & Asynchronous Controller | Graceful WebSocket disconnects, schema-level validation |
+| **Observability** | [`api/logging_middleware.py`](api/logging_middleware.py) | Interceptor / Structured JSON-L | Correlation ID (`trace_id`), duration metrics, zero PII leakage |
+| **Response Cache** | [`api/cache.py`](api/cache.py) | Normalized Read-Through Cache | 0 LLM token cost on repeat queries, cache hit counter |
+| **Boundary Guard** | [`agents/guardrails.py`](agents/guardrails.py) | Defense-in-Depth Filter | Redacts Indian phones `+91`, intercepts prompt jailbreaks |
+| **Local LLM Engine** | [`agents/mock_llm.py`](agents/mock_llm.py) | ReAct-Compliant BaseLLM Driver | 100% deterministic, zero network calls, trap-proof parsing |
+| **Agent Orchestrator** | [`agents/crew.py`](agents/crew.py) | Multi-Agent Crew (Sequential ReAct) | Least Autonomy: Tools isolated to single designated agents |
+| **RAG Store** | [`rag/indexer.py`](rag/indexer.py) | Dual Vector Collections | SentenceTransformers embeddings, calibrated 0.4000 threshold |
+| **Governance Review** | [`review/autogen_review.py`](review/autogen_review.py) | AutoGen RoundRobinGroupChat | 2-agent compliance audit emitting validated Pydantic `VerdictModel` |
+| **Budget Control** | [`governance/cost_budget.py`](governance/cost_budget.py) | Hard Token & Budget Enforcer | Rejects out-of-budget payloads, prevents runaway recursion |
 
 ---
 
