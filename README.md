@@ -2,8 +2,8 @@
 
 <div align="center">
 
-[![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-quick-start-evaluation-guide-60-seconds)
-[![Tests](https://img.shields.io/badge/Tests-117%20Passed-2EA44F?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
+[![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-quick-start-verification-guide-60-seconds)
+[![CI Tests](https://img.shields.io/github/actions/workflow/status/sahil1998237/naukri-domain-support-agent/ci.yml?branch=main&label=CI%20Tests%20%28117%29&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/sahil1998237/naukri-domain-support-agent/actions/workflows/ci.yml)
 [![Audit](https://img.shields.io/badge/Audit-16%20of%2016%20Passed-success?style=for-the-badge&logo=checkmarx&logoColor=white)](scripts/run_capstone_audit.py)
 [![Telemetry](https://img.shields.io/badge/Telemetry-Disabled%20(Zero%20Network)-red?style=for-the-badge)](#task-7-crewai-multi-agent-team--deterministic-mockllm)
 [![LLM Mode](https://img.shields.io/badge/LLM-Deterministic%20MockLLM-blueviolet?style=for-the-badge)](agents/mock_llm.py)
@@ -23,7 +23,7 @@
 
 <div align="center">
 
-| [⚡ **Quick-Start (60s)**](#-quick-start-evaluation-guide-60-seconds) | [📐 **Interactive Visualizer**](#-interactive-runtime-visualizer) | [📊 **16-Task Traceability Matrix**](#-16-task-traceability-matrix) | [📂 **Directory Tree**](#-repository-directory-structure) |
+| [⚡ **Quick-Start (60s)**](#-quick-start-verification-guide-60-seconds) | [📐 **Interactive Visualizer**](#-interactive-runtime-visualizer) | [📊 **16-Task Traceability Matrix**](#-16-task-traceability-matrix) | [📂 **Directory Tree**](#-repository-directory-structure) |
 | :---: | :---: | :---: | :---: |
 
 </div>
@@ -62,7 +62,7 @@
   - [Task 16: Response Caching & Latency Optimization](#task-16-response-caching--latency-optimization)
 - [Repository Directory Structure](#-repository-directory-structure)
 - [16-Task Traceability Matrix](#-16-task-traceability-matrix)
-- [Final Capstone Submission Statement](#-final-capstone-submission-statement)
+- [Production Architecture Summary](#-production-architecture-summary)
 
 </details>
 
@@ -76,7 +76,7 @@ An interactive architectural visualizer is bundled directly in the repository ro
 
 ---
 
-## ⚡ Quick-Start Evaluation Guide (60 Seconds)
+## ⚡ Quick-Start Verification Guide (60 Seconds)
 
 To verify the entire project from a clean clone:
 
@@ -100,9 +100,9 @@ python -m pytest -q
 * **Dataset File**: [`data/job_applications.json`](data/job_applications.json)
 * **Unit Tests**: [`tests/test_dataset.py`](tests/test_dataset.py) (11 tests passed)
 
-All generation parameters and random seeds are formally specified for 100% grader reproducibility:
+All generation parameters and random seeds are formally specified for 100% deterministic reproducibility:
 
-| Parameter | Value / Distribution | Grader Reproduction Details |
+| Parameter | Value / Distribution | Deterministic Verification Details |
 | :--- | :--- | :--- |
 | **Dataset Size** | **50 records** (mandate: $\ge 40$) | Generates records `APP-001` through `APP-050` |
 | **Random Seed** | `SEED = 42` | Strictly deterministic via Python `random.Random(42)` |
@@ -341,6 +341,9 @@ Two-agent editorial compliance stage operating after the initial draft composer:
 
 ```text
 naukri-support-agent/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                 # Automated CI/CD pipeline (pytest + 16-task audit on every push)
 ├── .venv/                         # Isolated Python virtual environment (Python 3.13)
 ├── .gitignore                     # Git ignore rules for venv, cache, DB, and logs
 ├── pytest.ini                     # Pytest warning suppression configuration
@@ -444,9 +447,10 @@ naukri-support-agent/
 
 ---
 
-## 🏆 Final Capstone Submission Statement
+## 🏆 Production Architecture Summary
 
-The Naukri.com Domain Support Agent project satisfies 100% of architectural, mathematical, and regulatory requirements:
+The Naukri.com Domain Support Agent satisfies 100% of its architectural, mathematical, and regulatory specifications:
+* **Automated CI/CD**: GitHub Actions (`.github/workflows/ci.yml`) executes all 117 unit tests and the 16-task integrity audit on every push and pull request.
 * **Zero External Dependencies**: Operates 100% locally and deterministically via `MockLLM`.
 * **Zero Telemetry Leakage**: Hardened via `CREWAI_DISABLE_TELEMETRY=true` and `OTEL_SDK_DISABLED=true`.
 * **Zero PII Exposure in Logs**: Enforced via regex masking and middleware interception.
